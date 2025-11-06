@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useApp } from './context/AppContext';
 import Home from './components/Home';
 import ChefList from './components/ChefList';
@@ -12,6 +12,11 @@ import BottomNav from './components/BottomNav';
 
 function AppRouter() {
   const { currentPage, selectedChef, selectedMeal } = useApp();
+
+  // Auto-scroll to top when page changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentPage]);
 
   const renderPage = () => {
     switch(currentPage) {
